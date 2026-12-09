@@ -85,7 +85,12 @@ CHIRP. The supported models will then appear without loading the module
 manually each session. An update may replace this file.
 
 **Packaged Windows installations may not expose a `chirp/drivers/`
-folder.** That is normal; use Developer Mode rather than looking for one.
+folder. macOS app bundles can also keep their drivers inside the
+application package.** Do not modify the packaged application just to add
+this driver; use Developer Mode on Windows or macOS instead.
+
+The Developer Mode procedure has been tested on Windows and Linux.
+It has not yet been independently tested with this driver on macOS.
 
 When the driver is included in an official CHIRP release, manual loading
 will no longer be necessary.
