@@ -6,6 +6,11 @@ Copyright (c) 2026 Dave, KY4WI.
 
 **Current version: v1.0.0-beta.1**
 
+### [Download tk840.py (CHIRP driver)](https://github.com/KY4WI/Kenwood_TK-x4x_Chirp_Driver/raw/refs/heads/main/tk840.py)
+
+**Just want to try it?** [Follow the Developer Mode instructions](#download-and-installation).
+You only need the `tk840.py` file, not the entire repository.
+
 This driver provides conventional channel programming, radio configuration
 download/upload, programming-password authentication, System and global
 settings, commercial channel options, and dealer/panel alignment-frequency
@@ -39,46 +44,51 @@ if its RX input is 5 V tolerant. I've successfully used a 3.3 V adapter
 with four different radios. Check the adapter's RX voltage tolerance
 before connecting it.
 
-## How to install this driver
+## Download and installation
 
-Until this driver is included in an official CHIRP release, it can be installed manually.
+The driver is **not yet included in official CHIRP releases**. To try it now,
+download the Python file and load it using Developer Mode. This works without
+finding or modifying CHIRP's internal driver directory.
 
-### Install it like a built-in driver
+### Install with Developer Mode (recommended)
 
-The simplest permanent method is to copy `tk840.py` into CHIRP's existing driver directory, alongside the other radio driver files. The directory is normally named:
+1. **[Download tk840.py](https://github.com/KY4WI/Kenwood_TK-x4x_Chirp_Driver/raw/refs/heads/main/tk840.py)** and save it to your computer.
+   This is a direct download of the Python driver, **not** the GitHub web page.
+2. Start CHIRP. Under **Help -> Developer Mode**, make sure Developer Mode is
+   checked. If you just enabled it, **restart CHIRP**.
+3. Select **File -> Load Module...**, accept the warning by clicking **Yes**,
+   and choose the downloaded `tk840.py`.
+4. To confirm the driver loaded, open **Radio -> Download From Radio...**.
+   Under **Vendor: Kenwood**, you should now find **TK-840, TK-940, and TK-941**.
 
-`chirp/drivers/`
+**Important:** Do not use your browser's **Save Page As** on GitHub's
+`blob/main/tk840.py` page. That saves the *HTML web page*, not the Python
+driver, even if you name the file `tk840.py`. Use the download link above
+or GitHub's **Download raw file** button instead. Also, `tk840.py` is a
+driver module, **not** a channel image; load it with **File -> Load Module...**,
+not **File -> Open...**.
 
-For example, if you can already see files such as `tk760.py`, `tk8180.py`, and other radio drivers, you are in the right place.
+A module loaded this way is active only for the current CHIRP session. You
+will need to load it again after restarting CHIRP.
 
-1. Close CHIRP.
-2. Download `tk840.py` from this repository.
-3. Copy it into CHIRP's `chirp/drivers/` directory.
-4. Start CHIRP again.
+**If loading fails:** Select **Help -> Open debug log** after the error.
+Check the error near `Failed to load module`, and include the log and the
+`tk840.py` file if you report a problem. The generic
+"Invalid or unsupported module file" message does not identify the cause.
 
-CHIRP will then load it like one of its built-in drivers. This adds three Kenwood radio choices to the normal radio-selection menus:
+### Install into a CHIRP source installation (optional)
 
-- **Kenwood TK-840**
-- **Kenwood TK-940**
-- **Kenwood TK-941**
+If you have a CHIRP installation with an accessible `chirp/drivers/`
+directory (for example, a checkout running from source), you can close
+CHIRP, copy `tk840.py` alongside the other driver files, and restart
+CHIRP. The supported models will then appear without loading the module
+manually each session. An update may replace this file.
 
-This method survives normal CHIRP restarts, but a CHIRP upgrade may replace the program directory, so you may need to copy the driver back afterward.
+**Packaged Windows installations may not expose a `chirp/drivers/`
+folder.** That is normal; use Developer Mode rather than looking for one.
 
-### Temporary loading with Developer Mode
-
-If you do not want to modify CHIRP's installed files, CHIRP can also load the driver temporarily:
-
-1. Start CHIRP.
-2. Open **Help -> Enable Developer Mode** and enable it.
-3. Restart CHIRP.
-4. Open **File -> Load Module**.
-5. Select the downloaded `tk840.py` file.
-
-The same three Kenwood models will then appear in CHIRP's radio menus. A manually loaded module is active only for the current CHIRP session, so it must be loaded again after restarting CHIRP.
-
-Developer Mode allows CHIRP to load external Python driver code, so only load driver files from sources you trust.
-
-When this driver is eventually included with CHIRP, neither manual installation method will be necessary.
+When the driver is included in an official CHIRP release, manual loading
+will no longer be necessary.
 
 ## Programming notes
 
